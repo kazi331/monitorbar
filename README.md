@@ -33,6 +33,12 @@ From the MonitorBar directory:
 M1DDC_PATH=/absolute/path/to/m1ddc ./build-app.sh
 open Build/MonitorBar.app
 ```
+
+## 4. To build dmg
+```
+hdiutil create -volname MonitorBar -srcfolder Build/MonitorBar.app \
+  -ov -format UDZO Build/MonitorBar.dmg
+  ```
 This bundles the helper and ad-hoc signs the app. If M1DDC_PATH is omitted, the app searches the two standard locations above. Move the app to Applications if desired. Keep the upstream MIT license with any redistributed helper. For personal local use only; distribution/notarization is not configured.
 
 ## Limitations

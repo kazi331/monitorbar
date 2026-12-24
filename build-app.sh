@@ -17,10 +17,12 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
 <key>CFBundleVersion</key><string>1</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>
 <key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 EOF
+cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 if [[ -n "${M1DDC_PATH:-}" ]]; then
   cp "$M1DDC_PATH" "$APP/Contents/Resources/m1ddc"
   chmod +x "$APP/Contents/Resources/m1ddc"
