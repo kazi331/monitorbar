@@ -45,6 +45,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let rows = max(1, count)
         let status: CGFloat = model.message == nil ? 0 : 32
         popover.contentSize = NSSize(width: 280, height: min(480, CGFloat(rows) * 62 + 52 + status))
+        removeShadow()
+    }
+
+    // The dark rim is part of the window shadow, so turn the shadow off.
+    private func removeShadow() {
+        guard let window = popover.contentViewController?.view.window else { return }
+        window.hasShadow = false
+        window.invalidateShadow()
     }
 
     @objc private func toggle() {
@@ -56,6 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             // Keep AppKit from auto-focusing (and outlining) a control on open.
             popover.contentViewController?.view.window?.makeFirstResponder(nil)
+            removeShadow()
         }
     }
 }
